@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="" # Можешь оставить пустым или вставить ссылку на GitHub
+logoFile="logo.png" # Убедись, что у тебя есть картинка logo.png в папке resources, или убери эту строку
+
+[[mods]]
+modId="uncanny"
+version="0.1.0"
+displayName="UNCANNY"
+authors="Denmoth" # Впиши свой никнейм
+description='''
+System integrity compromised.
+The boundary between the game code and reality is breaking.
+Do not trust your eyes. Do not trust the chat. Do not trust the system.
+'''
+credits="Created for the brave."
+
+# Зависимости (обязательно для стабильности)
+[[dependencies.uncanny]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.uncanny]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
