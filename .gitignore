@@ -20,6 +20,9 @@ build
 # other
 eclipse
 run
+.vscode/
+local/
 
 # Files from Forge MDK
 forge*changelog.txt
+
