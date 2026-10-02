@@ -63,12 +63,9 @@ public class UncannyEvents {
         if (!event.getLevel().isClientSide() && event.getEntity() instanceof ServerPlayer player) {
             BlockState state = event.getLevel().getBlockState(event.getPos());
             
-            // Если игрок открывает СУНДУК-ЛОВУШКУ
+            // If player opens trapped chest
             if (state.is(Blocks.TRAPPED_CHEST)) {
-                // А. Запускаем скример на весь экран
-                triggerScreamer(player);
-                
-                // Б. Спавним Ватчера прямо за спиной (в 2 блоках)
+                // Spawn Watcher behind player
                 WatcherEntity watcher = ModRegistry.WATCHER.get().create(player.level());
                 if (watcher != null) {
                     Vec3 look = player.getLookAngle();
@@ -188,16 +185,7 @@ public class UncannyEvents {
     }
 
     public static void triggerScreamer(ServerPlayer player) {
-        if (!UncannyConfig.ENABLE_JUMPSCARES.get()) return;
-        screamerTimer = 40; // 2 секунды картинки на экране
-        
-        // Громкие звуки (Эндермен + Гаст)
-        player.level().playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_SCREAM, SoundSource.HOSTILE, 2.0f, 0.5f);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.GHAST_SCREAM, SoundSource.HOSTILE, 2.0f, 1.5f);
-        
-        // Эффекты: Слепота и замедление
-        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0, false, false));
-        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 255, false, false));
+        screamerTimer = 0;
     }
 
     // 1. Умное ломание факелов
@@ -355,8 +343,11 @@ public class UncannyEvents {
 
     public static void forceSpawnWatcher(ServerPlayer player) {
         WatcherEntity watcher = ModRegistry.WATCHER.get().create(player.level());
-        watcher.moveTo(player.getX() + 5, player.getY(), player.getZ(), 0, 0);
-        player.level().addFreshEntity(watcher);
+        if (watcher != null) {
+            watcher.moveTo(player.getX() + 5, player.getY(), player.getZ(), 0, 0);
+            player.level().addFreshEntity(watcher);
+            watcher.sayCute(player);
+        }
     }
 
     // ==========================================

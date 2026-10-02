@@ -35,29 +35,7 @@ public class ClientGlitchEvents {
         int width = event.getWindow().getGuiScaledWidth();
         int height = event.getWindow().getGuiScaledHeight();
 
-        // 1. СКРИМЕР
-        if (UncannyEvents.screamerTimer > 0) {
-            RenderSystem.disableDepthTest();
-            RenderSystem.depthMask(false);
-            RenderSystem.enableBlend();
-            
-            event.getGuiGraphics().fill(0, 0, width, height, 0xFF000000); // Черный фон
-
-            RenderSystem.setShaderTexture(0, SCREAMER_TEXTURE);
-            PoseStack pose = event.getGuiGraphics().pose();
-            pose.pushPose();
-            
-            float scale = 1.5f + (random.nextFloat() * 0.5f); // Пульсация
-            pose.translate(width / 2.0, height / 2.0, 0);
-            pose.scale(scale * 30.0f, scale * 30.0f, 1.0f);
-            
-            // Рисуем лицо (u=8, v=8)
-            event.getGuiGraphics().blit(SCREAMER_TEXTURE, -8, -8, 8, 8, 8, 8, 64, 32);
-            pose.popPose();
-            
-            RenderSystem.depthMask(true);
-            RenderSystem.enableDepthTest();
-        }
+        // Screamer overlay disabled for Mantis build
 
         // 2. БИТЫЕ ПИКСЕЛИ
         if (UncannyMod.isGlobalGlitchActive && random.nextInt(10) == 0) {
