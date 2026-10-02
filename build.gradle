@@ -62,6 +62,8 @@ minecraft {
         configureEach {
             workingDirectory project.file('run')
 
+            property 'mixin.env.disableRefMap', 'true'
+
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
             // "SCAN": For mods scan.
